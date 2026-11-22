@@ -1,4 +1,13 @@
 /* Global reset & box sizing */
+:root {
+  --nasa-blue: #0b3d91;
+  --nasa-blue-bright: #105bd8;
+  --nasa-navy: #061f4a;
+  --nasa-accent: #dd361c;
+  --nasa-gray: #323a45;
+  --nasa-background: #f1f1f1;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,8 +16,8 @@
 
 /* Base page styles */
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f1f1f1;
+  font-family: "Public Sans", Arial, sans-serif;
+  background-color: var(--nasa-background);
   padding: 20px;
 }
 
@@ -23,15 +32,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: var(--nasa-blue);
+  color: white;
   padding-top: 20px;
   padding-bottom: 20px;
   margin-bottom: 20px;
+  border-radius: 8px;
 }
 
 h1 {
-  font-family: Verdana, sans-serif;
+  font-family: "Public Sans", Arial, sans-serif;
   font-weight: bold;
-  color: #212121;
+  color: white;
 }
 
 /* Logo */
@@ -66,12 +78,24 @@ button {
 
 /* Button specific */
 button {
-  background-color: #d3d3d3;
-  color: black;
+  background-color: var(--nasa-blue);
+  border-color: var(--nasa-blue);
+  color: white;
   cursor: pointer;
 }
 button:hover {
-  background-color: #bfbfbf;
+  background-color: var(--nasa-navy);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+input[type="date"]:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--nasa-blue-bright);
+  outline-offset: 2px;
 }
 
 /* Stack horizontally on wider screens */
@@ -87,13 +111,33 @@ button:hover {
   }
 }
 
+.space-fact {
+  margin: 0 20px 20px;
+  padding: 18px 20px;
+  border-left: 5px solid var(--nasa-accent);
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.space-fact h2 {
+  margin-bottom: 8px;
+  color: var(--nasa-blue);
+  font-size: 20px;
+}
+
+.space-fact p {
+  color: var(--nasa-gray);
+  line-height: 1.5;
+}
+
 /* Gallery flex container */
 .gallery {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
   padding: 20px;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 /* Gallery items */
@@ -108,6 +152,71 @@ button:hover {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.gallery-item[role="button"] {
+  cursor: pointer;
+}
+
+.gallery-item a {
+  margin-top: 12px;
+  color: var(--nasa-blue);
+  font-weight: bold;
+}
+
+.video-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 200px;
+  border-radius: 4px;
+  background: radial-gradient(circle, var(--nasa-blue), var(--nasa-navy));
+  color: white;
+}
+
+.video-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--nasa-accent);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+}
+
+.video-play {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding-left: 4px;
+  border: 2px solid white;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.gallery-item .video-link {
+  padding: 10px 15px;
+  border-radius: 4px;
+  background: var(--nasa-blue);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+}
+
+.gallery-item .video-link:hover,
+.gallery-item .video-link:focus-visible {
+  background: var(--nasa-navy);
+}
+
+.gallery-item:focus-visible {
+  outline: 3px solid var(--nasa-blue-bright);
+  outline-offset: 3px;
 }
 
 /* Three columns on wider screens */
@@ -122,6 +231,16 @@ button:hover {
   height: 200px;
   object-fit: cover;
   border-radius: 4px;
+  transition: transform 250ms ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item h2 {
+  margin: 10px 5px 0;
+  font-size: 18px;
 }
 
 .gallery-item p {
@@ -130,15 +249,84 @@ button:hover {
   font-size: 14px;
 }
 
+.gallery-item .gallery-date {
+  color: #666;
+}
+
 /* Placeholder content */
 .placeholder {
   flex: 1 1 100%;
   text-align: center;
   padding: 40px;
-  color: #666;
+  color: var(--nasa-gray);
 }
 
 .placeholder-icon {
   font-size: 48px;
   margin-bottom: 20px;
+}
+
+/* APOD image details modal */
+.image-modal {
+  width: min(90vw, 1000px);
+  max-width: 1000px;
+  max-height: 90vh;
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+  color: #212121;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+.image-modal::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  font-size: 22px;
+}
+
+.modal-close {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.modal-image {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #212121;
+}
+
+.modal-date {
+  margin-top: 12px;
+  color: #666;
+}
+
+.modal-explanation {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img {
+    transition: none;
+  }
+
+  .gallery-item:hover img {
+    transform: none;
+  }
 }
